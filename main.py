@@ -1,6 +1,12 @@
 import os
-import pygame
 from sys import exit
+
+try:
+    import pygame
+
+except ImportError:
+    print("Não foi possível importar pygame.")
+    exit()
 
 # ==========================================
 # 1. CONFIGURAÇÕES GERAIS E CONSTANTES
@@ -44,19 +50,25 @@ font = pygame.font.SysFont("consolas", 18, bold=True)
 # ==========================================
 def load_image(path, size, fallback_color, is_spike=False):
     """Carrega uma imagem PNG se existir; caso contrário, gera um sprite geométrico."""
+
     if os.path.exists(path):
-        img = pygame.image.load(path).convert_alpha()
-        return pygame.transform.scale(img, size)
+        try:
+            img = pygame.image.load(path).convert_alpha()
+            return pygame.transform.scale(img, size)
+
+        except pygame.error:
+            print(f"Erro ao carregar imagem: {path}")
 
     surf = pygame.Surface(size, pygame.SRCALPHA)
     w, h = size
+
     if is_spike:
         pygame.draw.polygon(surf, fallback_color, [(0, h), (w // 2, 4), (w, h)])
     else:
         pygame.draw.rect(surf, fallback_color, (0, 0, w, h), border_radius=4)
         pygame.draw.rect(surf, (255, 255, 255), (0, 0, w, h), 2, border_radius=4)
-    return surf
 
+    return surf
 
 # ==========================================
 # 3. MAPA DO NÍVEL (TILEMAP)
