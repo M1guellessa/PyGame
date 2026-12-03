@@ -5,7 +5,7 @@ import main
 
 
 # ==========================================
-# 2. TESTE DE CARREGAMENTO DE IMAGENS (COM FALLBACK)
+#  TESTE DE CARREGAMENTO DE IMAGENS (COM FALLBACK)
 # ==========================================
 def test_load_image_existing_file(monkeypatch):
     #Verifica se a imagem é carregada e redimensionada.
